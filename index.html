@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/jjjj0/Downloads/junrae_profile_1.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>원빈 — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:   #FFFFFF;
+      --off:     #F5F7FF;
+      --purple:  #7C5CFC;
+      --purple-light: #EAE5FF;
+      --purple-mid: #C4B5FD;
+      --ink:     #1A1A2E;
+      --muted:   #6B7280;
+      --border:  #E8E8F0;
+      --dot:     rgba(124,92,252,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── DOT PATTERN UTIL ── */
+    .dot-bg {
+      background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* ═══════════════════════════════
+       NAV
+    ═══════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 18px;
+      color: var(--ink); letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--purple); }
+
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--purple); }
+
+    .nav-cta {
+      background: var(--ink); color: var(--white);
+      border: none; border-radius: 100px;
+      padding: 10px 22px; font-size: 13px; font-weight: 500;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--purple); }
+
+    /* ═══════════════════════════════
+       HERO
+    ═══════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 48px 80px;
+      position: relative; overflow: hidden;
+    }
+
+    /* dot bg on upper-right quadrant */
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 60%; height: 100%;
+      background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    /* soft purple blob */
+    .hero::after {
+      content: '';
+      position: absolute; top: 10%; right: 8%;
+      width: 420px; height: 420px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,92,252,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px; width: 100%; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--purple-light); border-radius: 100px;
+      padding: 6px 16px; margin-bottom: 32px;
+    }
+    .hero-eyebrow span {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--purple);
+    }
+    .hero-eyebrow-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--purple); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 800; line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+    .hero-title em {
+      font-style: normal; color: var(--purple);
+    }
+
+    .hero-sub {
+      font-size: 18px; color: var(--muted); font-weight: 400;
+      max-width: 520px; line-height: 1.7; margin-bottom: 48px;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--purple); color: var(--white);
+      border: none; border-radius: 100px;
+      padding: 14px 32px; font-size: 15px; font-weight: 500;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(124,92,252,0.35);
+    }
+
+    .btn-ghost {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid var(--border); border-radius: 100px;
+      padding: 13px 32px; font-size: 15px; font-weight: 500;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+
+    /* stats row */
+    .hero-stats {
+      display: flex; gap: 48px; margin-top: 72px;
+      padding-top: 40px; border-top: 1px solid var(--border);
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px; font-weight: 800; color: var(--ink);
+      letter-spacing: -0.02em; line-height: 1;
+    }
+    .stat-num span { color: var(--purple); }
+    .stat-label {
+      font-size: 13px; color: var(--muted); margin-top: 4px;
+    }
+
+    /* ═══════════════════════════════
+       SECTION COMMONS
+    ═══════════════════════════════ */
+    section { padding: 100px 48px; }
+
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 20px;
+    }
+    .section-eyebrow svg { color: var(--purple); }
+    .section-eyebrow span {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--purple);
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.025em; color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 16px; color: var(--muted);
+      max-width: 520px; line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════
+       SKILLS — card widgets (ref1 style)
+    ═══════════════════════════════ */
+    #skills { background: var(--off); position: relative; overflow: hidden; }
+    #skills::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .skills-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 24px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      position: relative; z-index: 1;
+    }
+
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(124,92,252,0.1);
+    }
+
+    .skill-card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--purple-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .skill-card-icon svg { color: var(--purple); }
+
+    .skill-card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px; font-weight: 700; color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .skill-card-desc {
+      font-size: 14px; color: var(--muted); line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--off); border: 1px solid var(--border);
+      border-radius: 100px; padding: 4px 12px;
+      font-size: 12px; font-weight: 500; color: var(--muted);
+    }
+    .tag.purple { background: var(--purple-light); border-color: var(--purple-mid); color: var(--purple); }
+
+    /* mini chart bar (decorative) */
+    .mini-chart {
+      display: flex; align-items: flex-end; gap: 4px;
+      height: 40px; margin-top: 16px;
+    }
+    .bar {
+      flex: 1; border-radius: 4px 4px 0 0;
+      background: var(--purple-light);
+      transition: background .2s;
+    }
+    .bar.hi { background: var(--purple); }
+    .skill-card:hover .bar { background: var(--purple-mid); }
+    .skill-card:hover .bar.hi { background: var(--purple); }
+
+    /* ═══════════════════════════════
+       PROJECTS — gallery grid (ref2 style)
+    ═══════════════════════════════ */
+    #projects {}
+
+    .projects-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 24px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    /* featured: spans 7 cols */
+    .proj-card { border-radius: 20px; overflow: hidden; position: relative; cursor: pointer; }
+    .proj-card.featured { grid-column: span 7; aspect-ratio: 16/10; }
+    .proj-card.small    { grid-column: span 5; aspect-ratio: 4/3; }
+    .proj-card.wide     { grid-column: span 6; aspect-ratio: 16/9; }
+    .proj-card.narrow   { grid-column: span 6; aspect-ratio: 16/9; }
+
+    .proj-bg {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      transition: transform .4s cubic-bezier(.25,.46,.45,.94);
+    }
+    .proj-card:hover .proj-bg { transform: scale(1.04); }
+
+    /* color variants */
+    .proj-bg.c1 { background: linear-gradient(135deg, #1A1A2E 0%, #2D2B55 100%); }
+    .proj-bg.c2 { background: linear-gradient(135deg, #F0F4FF 0%, #DDD6FE 100%); }
+    .proj-bg.c3 { background: linear-gradient(135deg, #EAE5FF 0%, #C4B5FD 100%); }
+    .proj-bg.c4 { background: linear-gradient(135deg, #F5F5F0 0%, #E8E4D0 100%); }
+
+    .proj-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,26,46,0.85) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 28px; opacity: 0; transition: opacity .3s;
+    }
+    .proj-card:hover .proj-overlay { opacity: 1; }
+
+    /* always-visible label at bottom */
+    .proj-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 20px 24px;
+      background: linear-gradient(to top, rgba(26,26,46,0.75), transparent);
+    }
+    .proj-label-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px; font-weight: 700; color: #fff;
+      margin-bottom: 2px;
+    }
+    .proj-label-meta {
+      font-size: 12px; color: rgba(255,255,255,0.65);
+    }
+
+    .proj-tag {
+      position: absolute; top: 16px; left: 16px;
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 100px; padding: 4px 12px;
+      font-size: 11px; font-weight: 600; color: #fff;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .proj-view-btn {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--white); display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--ink);
+      letter-spacing: 0.05em; text-transform: uppercase;
+      opacity: 0; transition: opacity .3s, transform .3s;
+    }
+    .proj-card:hover .proj-view-btn {
+      opacity: 1; transform: translate(-50%, -50%) scale(1);
+    }
+
+    .projects-cta {
+      text-align: center; margin-top: 48px;
+    }
+    .btn-outline-dark {
+      background: var(--ink); color: var(--white);
+      border: none; border-radius: 100px;
+      padding: 14px 36px; font-size: 15px; font-weight: 500;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: background .2s;
+    }
+    .btn-outline-dark:hover { background: var(--purple); }
+    .btn-outline-dark svg { transition: transform .2s; }
+    .btn-outline-dark:hover svg { transform: translateX(3px); }
+
+    /* ═══════════════════════════════
+       ABOUT SPLIT
+    ═══════════════════════════════ */
+    #about { background: var(--ink); color: var(--white); position: relative; overflow: hidden; }
+    #about::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(124,92,252,0.15) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+
+    #about .section-eyebrow span { color: var(--purple-mid); }
+    #about .section-title { color: var(--white); }
+    #about .section-desc { color: rgba(255,255,255,0.6); max-width: 100%; }
+
+    .about-details { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+    .about-row {
+      display: flex; justify-content: space-between;
+      padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .about-row-key { font-size: 13px; color: rgba(255,255,255,0.4); }
+    .about-row-val { font-size: 14px; color: var(--white); font-weight: 500; }
+
+    /* right: career timeline */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .tl-item {
+      display: grid; grid-template-columns: 80px 1fr;
+      gap: 24px; padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-year {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px; font-weight: 700; color: var(--purple-mid);
+      padding-top: 3px;
+    }
+    .tl-role {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px; font-weight: 700; color: var(--white);
+      margin-bottom: 4px;
+    }
+    .tl-company { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+    /* ═══════════════════════════════
+       CONTACT
+    ═══════════════════════════════ */
+    #contact { background: var(--off); position: relative; overflow: hidden; }
+    #contact::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .contact-inner {
+      max-width: 700px; margin: 0 auto; text-align: center;
+      position: relative; z-index: 1;
+    }
+    .contact-inner .section-title { font-size: clamp(36px, 5vw, 64px); }
+    .contact-inner .section-desc { margin: 0 auto 40px; }
+
+    .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 100px; padding: 12px 24px;
+      font-size: 14px; font-weight: 500; color: var(--ink);
+      text-decoration: none; transition: border-color .2s, color .2s, box-shadow .2s;
+    }
+    .contact-link:hover {
+      border-color: var(--purple); color: var(--purple);
+      box-shadow: 0 4px 16px rgba(124,92,252,0.15);
+    }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    footer {
+      padding: 28px 48px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--white);
+    }
+    .footer-copy { font-size: 13px; color: var(--muted); }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 15px; color: var(--ink);
+    }
+    .footer-logo span { color: var(--purple); }
+
+    /* ═══════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════ */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 24px 60px; }
+      section { padding: 72px 24px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .proj-card.featured, .proj-card.small,
+      .proj-card.wide, .proj-card.narrow { grid-column: span 12; aspect-ratio: 16/9; }
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      footer { padding: 24px; flex-direction: column; gap: 12px; }
+    }
+    @media (max-width: 600px) {
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="file:///C:/Users/jjjj0/Downloads/junrae_profile_1.html#">원<span>.</span>빈</a>
+  <ul class="nav-links">
+    <li><a href="file:///C:/Users/jjjj0/Downloads/junrae_profile_1.html#skills">Skills</a></li>
+    <li><a href="file:///C:/Users/jjjj0/Downloads/junrae_profile_1.html#projects">Projects</a></li>
+    <li><a href="file:///C:/Users/jjjj0/Downloads/junrae_profile_1.html#about">About</a></li>
+    <li><a href="file:///C:/Users/jjjj0/Downloads/junrae_profile_1.html#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById(&#39;contact&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">연락하기</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow reveal visible">
+      <div class="hero-eyebrow-dot"></div>
+      <span>Available for Work</span>
+    </div>
+    <h1 class="hero-title reveal visible">
+      제품을 만드는<br>
+      <em>엔지니어</em>이자<br>
+      기획자
+    </h1>
+    <p class="hero-sub reveal visible">
+      모바일 디바이스 공급망부터 개인 크리에이티브 프로젝트까지—
+      정밀함과 감각으로 문제를 해결합니다.
+    </p>
+    <div class="hero-actions reveal visible">
+      <button class="btn-primary" onclick="document.getElementById(&#39;projects&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">프로젝트 보기</button>
+      <button class="btn-ghost" onclick="document.getElementById(&#39;about&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">소개 읽기</button>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat-item">
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">년 산업 경험</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30<span>+</span></div>
+        <div class="stat-label">협업 프로젝트</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">핵심 전문 분야</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="skills-header reveal">
+      <div>
+        <div class="section-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><circle cx="7" cy="7" r="2" fill="currentColor"></circle></svg>
+          <span>Core Skills</span>
+        </div>
+        <h2 class="section-title">전문 역량</h2>
+      </div>
+      <p class="section-desc">제조·공급망의 실무 경험과<br>디지털 크리에이티브를 동시에 갖춥니다.</p>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+        </div>
+        <div class="skill-card-title">공급망 관리</div>
+        <div class="skill-card-desc">벤더 조율, 금형 개발 일정 관리, 품질 이슈 대응까지 엔드투엔드 SCM을 담당합니다.</div>
+        <div class="skill-tags">
+          <span class="tag purple">SCM</span>
+          <span class="tag">벤더 협업</span>
+          <span class="tag">일정 관리</span>
+        </div>
+        <div class="mini-chart">
+          <div class="bar" style="height:55%"></div>
+          <div class="bar hi" style="height:80%"></div>
+          <div class="bar" style="height:65%"></div>
+          <div class="bar hi" style="height:95%"></div>
+          <div class="bar" style="height:70%"></div>
+          <div class="bar" style="height:85%"></div>
+          <div class="bar hi" style="height:100%"></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M9 9h6M9 12h6M9 15h4"></path></svg>
+        </div>
+        <div class="skill-card-title">제품 기획 &amp; 문서화</div>
+        <div class="skill-card-desc">기안서, 사양서, 고객사 커뮤니케이션까지 정확하고 설득력 있는 문서를 작성합니다.</div>
+        <div class="skill-tags">
+          <span class="tag purple">기안서</span>
+          <span class="tag">규격 문서</span>
+          <span class="tag">B2B 커뮤니케이션</span>
+        </div>
+        <div class="mini-chart">
+          <div class="bar" style="height:60%"></div>
+          <div class="bar" style="height:75%"></div>
+          <div class="bar hi" style="height:90%"></div>
+          <div class="bar" style="height:70%"></div>
+          <div class="bar hi" style="height:100%"></div>
+          <div class="bar" style="height:80%"></div>
+          <div class="bar hi" style="height:95%"></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l4.553-2.07a1 1 0 0 1 1.447.894V16.5a1 1 0 0 1-1.447.894L15 15M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"></path></svg>
+        </div>
+        <div class="skill-card-title">숏폼 영상 제작</div>
+        <div class="skill-card-desc">골프, 여행, 일상을 소재로 기획부터 편집까지 직접 만드는 숏폼 콘텐츠 크리에이터.</div>
+        <div class="skill-tags">
+          <span class="tag purple">영상 편집</span>
+          <span class="tag">콘텐츠 기획</span>
+          <span class="tag">숏폼</span>
+        </div>
+        <div class="mini-chart">
+          <div class="bar hi" style="height:70%"></div>
+          <div class="bar" style="height:50%"></div>
+          <div class="bar" style="height:80%"></div>
+          <div class="bar hi" style="height:95%"></div>
+          <div class="bar" style="height:65%"></div>
+          <div class="bar hi" style="height:100%"></div>
+          <div class="bar" style="height:75%"></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+        </div>
+        <div class="skill-card-title">3D CAD 설계</div>
+        <div class="skill-card-desc">SolidWorks / CATIA를 활용한 부품 모델링과 트레이 설계로 제품 개발을 지원합니다.</div>
+        <div class="skill-tags">
+          <span class="tag purple">SolidWorks</span>
+          <span class="tag">CATIA</span>
+          <span class="tag">AutoCAD</span>
+        </div>
+        <div class="mini-chart">
+          <div class="bar" style="height:65%"></div>
+          <div class="bar hi" style="height:85%"></div>
+          <div class="bar" style="height:72%"></div>
+          <div class="bar hi" style="height:95%"></div>
+          <div class="bar" style="height:60%"></div>
+          <div class="bar" style="height:88%"></div>
+          <div class="bar hi" style="height:100%"></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+        </div>
+        <div class="skill-card-title">골프 &amp; 라이프스타일</div>
+        <div class="skill-card-desc">싱글 핸디캡을 목표로 꾸준히 연습하며, 일상과 취미를 콘텐츠로 연결합니다.</div>
+        <div class="skill-tags">
+          <span class="tag purple">골프</span>
+          <span class="tag">여행</span>
+          <span class="tag">라이프스타일</span>
+        </div>
+        <div class="mini-chart">
+          <div class="bar hi" style="height:90%"></div>
+          <div class="bar" style="height:60%"></div>
+          <div class="bar hi" style="height:100%"></div>
+          <div class="bar" style="height:75%"></div>
+          <div class="bar" style="height:85%"></div>
+          <div class="bar hi" style="height:95%"></div>
+          <div class="bar" style="height:70%"></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+        </div>
+        <div class="skill-card-title">웹 개발 (학습 중)</div>
+        <div class="skill-card-desc">HTML·CSS·JavaScript로 개인 사이트를 직접 만들며 프론트엔드 역량을 키우고 있습니다.</div>
+        <div class="skill-tags">
+          <span class="tag purple">HTML/CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Self-taught</span>
+        </div>
+        <div class="mini-chart">
+          <div class="bar" style="height:40%"></div>
+          <div class="bar" style="height:55%"></div>
+          <div class="bar hi" style="height:70%"></div>
+          <div class="bar" style="height:65%"></div>
+          <div class="bar hi" style="height:80%"></div>
+          <div class="bar" style="height:75%"></div>
+          <div class="bar hi" style="height:90%"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="projects-header reveal">
+      <div>
+        <div class="section-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"></rect></svg>
+          <span>Work</span>
+        </div>
+        <h2 class="section-title">프로젝트</h2>
+      </div>
+      <p class="section-desc">업무부터 사이드 프로젝트까지—<br>실제로 만든 것들.</p>
+    </div>
+
+    <div class="projects-grid reveal">
+
+      <!-- Featured -->
+      <div class="proj-card featured">
+        <div class="proj-bg c1" style="font-size:0">
+          <!-- SVG decorative illustration -->
+          <svg width="100%" height="100%" viewBox="0 0 700 440" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+            <circle cx="350" cy="220" r="160" stroke="rgba(124,92,252,0.3)" stroke-width="1" stroke-dasharray="6 4"></circle>
+            <circle cx="350" cy="220" r="100" stroke="rgba(124,92,252,0.2)" stroke-width="1"></circle>
+            <circle cx="350" cy="220" r="50" fill="rgba(124,92,252,0.15)"></circle>
+            <!-- supply chain nodes -->
+            <circle cx="200" cy="150" r="10" fill="#7C5CFC"></circle>
+            <circle cx="500" cy="130" r="8" fill="#C4B5FD"></circle>
+            <circle cx="490" cy="310" r="12" fill="#7C5CFC"></circle>
+            <circle cx="220" cy="300" r="8" fill="#C4B5FD"></circle>
+            <line x1="200" y1="150" x2="350" y2="220" stroke="rgba(124,92,252,0.4)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <line x1="500" y1="130" x2="350" y2="220" stroke="rgba(124,92,252,0.4)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <line x1="490" y1="310" x2="350" y2="220" stroke="rgba(124,92,252,0.4)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <line x1="220" y1="300" x2="350" y2="220" stroke="rgba(124,92,252,0.4)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <!-- label -->
+            <text x="48" y="390" font-family="Inter,sans-serif" font-size="13" fill="rgba(255,255,255,0.3)" font-weight="500">A27 · M47 · M37</text>
+          </svg>
+        </div>
+        <span class="proj-tag">Supply Chain</span>
+        <div class="proj-label">
+          <div class="proj-label-title">KEY RUBBER 금형 개발 프로젝트</div>
+          <div class="proj-label-meta">서원인텍 · Samsung — 2024</div>
+        </div>
+        <div class="proj-view-btn">VIEW</div>
+      </div>
+
+      <!-- Small -->
+      <div class="proj-card small">
+        <div class="proj-bg c2" style="font-size:0;position:relative">
+          <svg width="100%" height="100%" viewBox="0 0 420 315" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+            <rect x="60" y="60" width="300" height="195" rx="16" stroke="#7C5CFC" stroke-width="1.5" stroke-dasharray="5 3" fill="rgba(124,92,252,0.04)"></rect>
+            <rect x="90" y="90" width="100" height="60" rx="8" fill="rgba(124,92,252,0.12)"></rect>
+            <rect x="210" y="90" width="120" height="60" rx="8" fill="rgba(124,92,252,0.08)"></rect>
+            <rect x="90" y="170" width="240" height="50" rx="8" fill="rgba(124,92,252,0.06)"></rect>
+            <text x="140" y="128" font-family="Syne,sans-serif" font-size="22" font-weight="800" fill="#7C5CFC">웹 포트폴리오</text>
+          </svg>
+        </div>
+        <span class="proj-tag">Web Dev</span>
+        <div class="proj-label">
+          <div class="proj-label-title">개인 포트폴리오 사이트</div>
+          <div class="proj-label-meta">HTML · CSS · JS — 2025</div>
+        </div>
+        <div class="proj-view-btn">VIEW</div>
+      </div>
+
+      <!-- Wide -->
+      <div class="proj-card wide">
+        <div class="proj-bg c3" style="font-size:0;position:relative">
+          <svg width="100%" height="100%" viewBox="0 0 600 338" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+            <!-- golf course minimal illustration -->
+            <ellipse cx="300" cy="270" rx="220" ry="40" fill="rgba(124,92,252,0.1)"></ellipse>
+            <circle cx="300" cy="170" r="60" fill="rgba(124,92,252,0.15)" stroke="#7C5CFC" stroke-width="1.5"></circle>
+            <line x1="300" y1="170" x2="300" y2="50" stroke="#7C5CFC" stroke-width="2"></line>
+            <circle cx="300" cy="48" r="6" fill="#7C5CFC"></circle>
+            <text x="180" y="310" font-family="Syne,sans-serif" font-size="14" font-weight="700" fill="rgba(124,92,252,0.6)">Golf · Life · Content</text>
+          </svg>
+        </div>
+        <span class="proj-tag">Content</span>
+        <div class="proj-label">
+          <div class="proj-label-title">골프 숏폼 콘텐츠 채널</div>
+          <div class="proj-label-meta">영상 기획 · 편집 — 2024–</div>
+        </div>
+        <div class="proj-view-btn">VIEW</div>
+      </div>
+
+      <!-- Narrow -->
+      <div class="proj-card narrow">
+        <div class="proj-bg c4" style="font-size:0;position:relative">
+          <svg width="100%" height="100%" viewBox="0 0 600 338" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+            <rect x="100" y="80" width="400" height="180" rx="12" fill="rgba(26,26,46,0.06)" stroke="rgba(26,26,46,0.15)" stroke-width="1"></rect>
+            <rect x="130" y="110" width="80" height="10" rx="5" fill="rgba(26,26,46,0.2)"></rect>
+            <rect x="130" y="130" width="160" height="8" rx="4" fill="rgba(26,26,46,0.12)"></rect>
+            <rect x="130" y="148" width="120" height="8" rx="4" fill="rgba(26,26,46,0.08)"></rect>
+            <rect x="380" y="110" width="80" height="80" rx="8" fill="rgba(26,26,46,0.1)"></rect>
+            <text x="130" y="230" font-family="Syne,sans-serif" font-size="13" font-weight="700" fill="rgba(26,26,46,0.4)">PCB 특허 문서화</text>
+          </svg>
+        </div>
+        <span class="proj-tag">Engineering</span>
+        <div class="proj-label">
+          <div class="proj-label-title">Samsung 공동 특허 작업</div>
+          <div class="proj-label-meta">PCB / Inkey 구조 설계 — 2023</div>
+        </div>
+        <div class="proj-view-btn">VIEW</div>
+      </div>
+
+    </div>
+
+    <div class="projects-cta reveal">
+      <button class="btn-outline-dark">
+        전체 프로젝트 보기
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-eyebrow reveal">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"></circle><circle cx="7" cy="7" r="2" fill="currentColor"></circle></svg>
+        <span>About</span>
+      </div>
+      <h2 class="section-title reveal">제조 현장과<br>디지털 세계 사이</h2>
+      <p class="section-desc reveal">
+        모바일 디바이스 공급망을 실무로 다루면서, 동시에 콘텐츠와 웹 개발을 독학하고 있습니다.
+        엔지니어의 정밀함과 크리에이터의 감각을 함께 가져가는 것이 제 방식입니다.
+      </p>
+      <div class="about-details reveal">
+        <div class="about-row">
+          <span class="about-row-key">위치</span>
+          <span class="about-row-val">안양, 경기도</span>
+        </div>
+        <div class="about-row">
+          <span class="about-row-key">전문 분야</span>
+          <span class="about-row-val">SCM · 제품 기획 · 콘텐츠</span>
+        </div>
+        <div class="about-row">
+          <span class="about-row-key">취미</span>
+          <span class="about-row-val">골프 · 여행 · Diablo 시리즈</span>
+        </div>
+        <div class="about-row">
+          <span class="about-row-key">현황</span>
+          <span class="about-row-val">새 기회 오픈 ✦</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-year">2024–</div>
+        <div>
+          <div class="tl-role">공급망 개발 담당</div>
+          <div class="tl-company">모바일 디바이스 제조 · KEY RUBBER / 금형 개발</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2023</div>
+        <div>
+          <div class="tl-role">Samsung 공동 특허 프로젝트</div>
+          <div class="tl-company">PCB 구조 설계 · 특허 문서화</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2022</div>
+        <div>
+          <div class="tl-role">지문 모듈 공급업체 리서치</div>
+          <div class="tl-company">Samsung Electronics 협력사 조사</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2024–</div>
+        <div>
+          <div class="tl-role">숏폼 콘텐츠 크리에이터</div>
+          <div class="tl-company">골프 · 여행 · 라이프스타일 영상 제작</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow reveal" style="justify-content:center">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 4h10v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4z" stroke="currentColor" stroke-width="1.5"></path><path d="M2 4l5 5 5-5" stroke="currentColor" stroke-width="1.5"></path></svg>
+      <span>Contact</span>
+    </div>
+    <h2 class="section-title reveal">함께 만들어볼까요?</h2>
+    <p class="section-desc reveal">
+      새로운 프로젝트, 협업 제안, 혹은 그냥 인사도 환영합니다.
+    </p>
+    <div class="contact-links reveal">
+      <a href="mailto:hello@example.com" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        이메일 보내기
+      </a>
+      <a href="file:///C:/Users/jjjj0/Downloads/junrae_profile_1.html#" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        LinkedIn
+      </a>
+      <a href="file:///C:/Users/jjjj0/Downloads/junrae_profile_1.html#" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2025 원빈. All rights reserved.</span>
+  <span class="footer-logo">원<span>.</span>빈</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // stagger siblings
+        const siblings = [...entry.target.parentElement.querySelectorAll('.reveal:not(.visible)')];
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, idx * 80);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+
+
+</body></html>
